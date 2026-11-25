@@ -28,7 +28,13 @@ CÓMO SE RELLENA
 
 ## Parte C · C03 · Literales y análisis completos
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).
+				Hard Passes	Tiempo total	ms/ficha
+	literales		5069		2780 ms		0,548
+	variables de enlace	28		160 ms		5,714
+	CURSOR_SHARING		29		130 ms		4,482
+
 2. ¿Por qué FORCE es un puente y no la solución? ¿Qué ve el DBA en V$SQL que lo delata (FORCE_MATCHING_SIGNATURE)?
+	Reemplaza todos los literales del ambito donde se activa, incluidos los que el optimizador necesita para estimar bien.
 
 ## Parte C · C04 · El informe que se desborda a TEMP
 1. Bloques de TEMP, tipo de pasada y tiempo del informe antes y después. ¿Qué hacía el disparador de logon?
