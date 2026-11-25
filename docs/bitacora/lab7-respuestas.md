@@ -1,4 +1,4 @@
-# Laboratorio 7 · Respuestas · E0NN
+# Laboratorio 7 · Respuestas · E036
 
 <!--
 CÓMO SE RELLENA
@@ -11,8 +11,20 @@ CÓMO SE RELLENA
 
 ## Parte B · C01 · Más sesiones no es más rendimiento
 1. ¿Cuántas llamadas por segundo y qué p95 tuviste con 1, 2 y 8 sesiones? ¿Qué número de sesiones recomiendas y por qué?
+	1 sesion:	7,5 l/s		138,5 ms
+	2 sesiones:	13,9 l/s	155 ms
+	8 sesiones:	12,4 l/s	1052,5 ms
+	2 sesiones, con 2 sesiones se obtiene el máximo throughput, con una latencia cercana a la de una sola sesion.
+
 2. ¿Qué evento domina con 8 sesiones y qué significa en Oracle Free?
+	resmgr:cpu quantum, 235 muestras.
+	Es la espera que pone el Resource Manager de Oracle Free cuando una sesion quiere CPU pero la instancia ya esta usando todo lo que tiene permitido, esta limitada a 2 hilos.
+
 3. Comprueba la ley de Little (N = X · R) con tus tres medidas.
+	N	X	R
+	1	7,5	0,133
+	2	13,9	0,143
+	8	12,4	0,645
 
 ## Parte C · C03 · Literales y análisis completos
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).
