@@ -41,16 +41,21 @@ CÓMO SE RELLENA
 	El disparador es un AFTER LOGON ON t6_inf.SCHEMA, cada vez que la cuenta de informes iniciaba sesion, ejecutaba 2 sentencias. workarea_size_policy = MANUAL, sort_area_size = 1048576
 
 2. ¿Por qué el TOP 100 cabe en memoria y el informe completo no?
-	En el TOP 100 lo da con SORT ORDER BY STOPKEY, se lee todas las lineas pero solo se guandan las 100 mejores y descarta el resto.
-	En el informe completo es con SORT ORDER BY, por lo que lee todas las filas y luego las muestra ordenadas, por lo que se cargan en memoria todas las filas.
+	En el TOP 100 lo da con SORT ORDER BY STOPKEY, se lee todas las lineas pero solo se guandan las 100 mejores y descarta el resto
+	En el informe completo es con SORT ORDER BY, por lo que lee todas las filas y luego las muestra ordenadas, por lo que se cargan en memoria todas las filas
 
 ## Parte D · C07 · EXPLAIN PLAN frente al plan real
 1. Copia el predicado que delata el problema en el plan real y explica de dónde sale.
+	"2 - filter(TO_NUMBER("CODIGO_POSTAL")=:B1)" CODIGO POSTAL es un texto, pero se manda como un numero, cuando compara un numero y un texto
+
 2. Lecturas y p95 de V1 y V2. ¿Por qué EXPLAIN PLAN no lo vio?
+	No lo vio porque no analizo el mismo texto
 
 ## Parte D · C08 · E-Rows frente a A-Rows
 1. Estimación y filas reales antes y después del grupo de columnas. ¿En qué línea del plan se separan por primera vez?
+
 2. ¿Por qué el optimizador multiplicaba mal las dos selectividades?
+	El optimizador ve las columnas por separado, 100000*1/2000*1/18 = 3, pero cada ciudad pertenece a una sla comunidad, por lo que no es correcto
 
 ## Parte E · C12 · Estadísticas obsoletas
 1. Filas según las estadísticas y reales; método de unión y lecturas antes y después.
