@@ -38,7 +38,11 @@ CÓMO SE RELLENA
 
 ## Parte C · C04 · El informe que se desborda a TEMP
 1. Bloques de TEMP, tipo de pasada y tiempo del informe antes y después. ¿Qué hacía el disparador de logon?
+	El disparador es un AFTER LOGON ON t6_inf.SCHEMA, cada vez que la cuenta de informes iniciaba sesion, ejecutaba 2 sentencias. workarea_size_policy = MANUAL, sort_area_size = 1048576
+
 2. ¿Por qué el TOP 100 cabe en memoria y el informe completo no?
+	En el TOP 100 lo da con SORT ORDER BY STOPKEY, se lee todas las lineas pero solo se guandan las 100 mejores y descarta el resto.
+	En el informe completo es con SORT ORDER BY, por lo que lee todas las filas y luego las muestra ordenadas, por lo que se cargan en memoria todas las filas.
 
 ## Parte D · C07 · EXPLAIN PLAN frente al plan real
 1. Copia el predicado que delata el problema en el plan real y explica de dónde sale.
