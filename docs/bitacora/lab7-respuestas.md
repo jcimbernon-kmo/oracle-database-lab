@@ -87,11 +87,26 @@ CÓMO SE RELLENA
 
 ## Parte F · C17 · INC-604 con AWR, ASH y ADDM
 1. SLI y SLO; p95 antes y después; instantáneas AWR que usaste.
+		Antes	Despues
+	p95	364,6ms	0,58ms
+
+	Instantaneas AWR V1 50 y 51
+
 2. ¿Qué dijeron ASH, AWR y ADDM, y qué no podían decirte? ¿Cuál fue el ÚNICO cambio?
+	ASH muestra la accion C17_V1 y el proceso 0dbx... ocupando casi toda la CPU. No dice porque consumia tanta CPU
+	AWD muestra que SQL paso entre los 2 intervalos. Pero no muestar el motivo del escaneo
+	ADDM dice que parte del DB time es ese SQL. Pero no dice la causa real de porque gasta tanto tiempo
 
 ## Parte F · C18 · SQL Plan Management
 1. PLAN_HASH_VALUE y lecturas del lunes, del martes y con la línea base.
+		PLAN_HASH_VALUE	Lecturas
+	Lunes	1767728868	195
+	Martes	2571571058	5227
+	L Base	1767728868	192
+
 2. ¿Qué hizo la evolución con el plan nuevo y por qué? ¿Qué queda pendiente para que no vuelva a pasar?
+	El optimizador queria un full scan, la evolucion ejecuto los 2 planes y los rechazo porque no supera el beneficio, porque da peores resultados que la linea base
+	La cusa sigue ahi, hay que cambiar METHOD_OPT = FOR ALL COLUMNS SIZE 1
 
 ## Parte G · Incidente 1 · INC-6NN
 - **Síntoma (con números):**
