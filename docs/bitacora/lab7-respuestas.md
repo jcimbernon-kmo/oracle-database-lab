@@ -59,15 +59,31 @@ CÓMO SE RELLENA
 
 ## Parte E · C12 · Estadísticas obsoletas
 1. Filas según las estadísticas y reales; método de unión y lecturas antes y después.
+	Antes se unia con NESTED LOOPS con 200100 accesos
+	Despues de solucionarlo se hace con un HASH JOIN con 5907 lecturas
+
 2. ¿Por qué la tarea automática no lo habría arreglado a tiempo? ¿Quién debe recoger y cuándo?
+	Porque solo se ejecuta cuando esta en mantenimiento, de 22 a 2, la carga nocturna acaba despues de esas horas
+	Deberia recogerlo el proceso de carga al acabar, con el GATHER TABLE STATS
 
 ## Parte E · C13 · El ciclo de estadísticas con red
 1. Describe el ciclo que seguiste (pendientes, probar, publicar, restaurar, bloquear) con la vista que comprueba cada paso.
+	Pendientes	DBA_TAB_PENDING_STATS contra DBA_TAB_STATISTICS
+	Probar		PLAN_TABLE.CARDINALITY
+	Publicar	DBA_TAB_STATISTICS y DBA_TAB_COL_STATISTICS
+	Restaurar	DBA_TAB_STATISTICS
+	Bloquear	DBA_TAB_STATISTICS.STATTYPE_LOCKED
+
 2. ¿Qué error obtuviste al recoger sobre estadísticas bloqueadas y cómo se recoge si de verdad hace falta?
+	ORA-20005 (Object statistics are locked)	
 
 ## Parte E · C14 · El índice invisible
 1. Lecturas por apertura del panel antes y después. ¿Cómo probaste el índice sin que lo viera nadie más?
+	5260 lecturas antes, y 118 lecturas despues.
+	Creando el indice INVISIBLE ONLINE, activar optimizer_user_invisible_indexes TRUE en mi sesion solamente y lanzando la consulta
+
 2. Redo con el índice INVISIBLE y VISIBLE: ¿qué demuestra?
+	INVISIBLE oculta el indice al optimizador, el DML lo ve igual
 
 ## Parte F · C17 · INC-604 con AWR, ASH y ADDM
 1. SLI y SLO; p95 antes y después; instantáneas AWR que usaste.
